@@ -137,7 +137,7 @@ The server also has a Tailscale address (`<TAILSCALE_IP>`). This address allows 
 | --- | --- | --- |
 | SSH | 22 | Remote administration |
 | DNS | 53 TCP/UDP | DNS resolution |
-| Nextcloud | 80/443 or configured web port | Private cloud access |
+| Nextcloud | configured web port | Private cloud access |
 | AdGuard Home administration | 3000 | Web administration |
 | Uptime Kuma | 3001 | Monitoring dashboard |
 | Netdata | 19999 | System monitoring |
@@ -224,7 +224,6 @@ sudo systemctl status ssh
 
 SSH key-based authentication was configured between the Windows PC and the Debian server. The Windows computer uses its private key to authenticate with the public key stored on the server. This avoids relying on password-based SSH authentication.
 
-> Private keys must remain confidential and must never be included in public documentation or GitHub repositories.
 
 ### 7.4 SSH Security
 
@@ -236,10 +235,9 @@ SSH key-based authentication was configured between the Windows PC and the Debia
 ### 7.5 Remote Connection
 
 ```bash
-ssh USERNAME@192.168.100.5
+ssh mehdib@192.168.100.5
 ```
 
-Replace `USERNAME` with the actual Linux administration account. Expected result: an authenticated terminal session on the Debian server.
 
 ## 8. Secure Remote Connectivity with Tailscale
 
@@ -669,7 +667,7 @@ The script checks a daily success marker before starting a new backup. After a s
 restic forget --tag nightly --keep-daily 7 --prune
 ```
 
-This retains the seven most recent daily snapshots covered by the policy and removes data no longer needed by retained snapshots. Restic uses deduplication, so unchanged data does not need to be stored again in full for every snapshot.
+This retains snapshots according to a seven-day daily retention policy and removes data no longer needed by retained snapshots. Restic uses deduplication, so unchanged data does not need to be stored again in full for every snapshot.
 
 ### 16.8 Backup Verification
 
