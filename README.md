@@ -130,7 +130,6 @@ The server also has a Tailscale address (`<TAILSCALE_IP>`). This address allows 
 
 ![Network topology](network/topology.png)
 
-*(Insert the topology diagram at `network/topology.png`.)*
 
 ### 4.3 Network Services
 
@@ -614,7 +613,6 @@ sudo apt install restic
 
 The repository was initialized using a dedicated encryption password, stored in the root-only file `/root/.restic-password` with restricted filesystem permissions. The repository is encrypted, so its contents cannot be read without the correct password.
 
-> **Important:** The encryption password must be kept securely. Losing it can make the backup repository unrecoverable.
 
 ### 16.4 Backup Sources
 
