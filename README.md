@@ -10,8 +10,6 @@
 | **Documentation language** | English |
 | **Project status** | Core infrastructure deployed and tested |
 
-> **Publishing note:** The Tailscale address in this document is replaced with the placeholder `<TAILSCALE_IP>`. Local RFC 1918 addresses (192.168.100.x) are kept for clarity. Never publish credentials, keys or unredacted configuration files (see [Section 25](#25-suggested-project-repository-structure)).
-
 ## Table of Contents
 
 1. [Introduction](#1-introduction)
